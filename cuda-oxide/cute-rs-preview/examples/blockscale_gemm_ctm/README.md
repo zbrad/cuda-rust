@@ -2,7 +2,8 @@
 
 This cuda-oxide example multiplies packed E2M1 matrices with UE8M0 scales per
 32 K values, FP32 accumulation and FP16 output. The fixed problem is
-**M=N=2048, K=1024** on an **SM120 Blackwell GPU**, such as RTX 5090.
+**M=N=2048, K=1024** on an **SM120 or SM121 Blackwell GPU**, such as RTX 5090
+or DGX Spark (GB10).
 
 ```text
 A/B + scales → TMA shared-memory ring → register fragments

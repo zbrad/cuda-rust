@@ -170,8 +170,8 @@ fn main() {
     // Accelerated MXFP4 block-scaled MMA exists on SM120/121 targets.
     let (major, minor) = ctx.compute_capability().expect("query compute capability");
     println!("GPU Compute Capability: sm_{major}{minor}");
-    if (major, minor) != (12, 0) {
-        eprintln!("mxf4 primitives require an SM120 GPU");
+    if major != 12 {
+        eprintln!("mxf4 primitives require an SM120 or SM121 GPU");
         std::process::exit(1);
     }
 
