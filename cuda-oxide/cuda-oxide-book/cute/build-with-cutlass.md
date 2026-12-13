@@ -52,13 +52,14 @@ CUDA_OXIDE_DEVICE_BACKEND=cutlass-mlir cargo oxide run sm107_mxfp8_gemm_cute --a
 
 - Every CuTe kernel needs `CUDA_OXIDE_DEVICE_BACKEND=cutlass-mlir`. The native backend
   has no CuTe lowering and stops with a verification error.
-- Four validated targets: `sm_100a` (Blackwell B200), `sm_103a` (Blackwell Ultra B300),
-  `sm_107a` (Vera Rubin), and `sm_120a` (RTX 50 series). Anything else is rejected before
+- Five validated targets: `sm_100a` (Blackwell B200), `sm_103a` (Blackwell Ultra B300),
+  `sm_107a` (Vera Rubin), `sm_120a` (RTX 50 series), and `sm_121a` (GB10, DGX Spark).
+  Anything else is rejected before
   compilation with an error naming the target. Within that set, `tcgen05` operations need
   `sm_100a`, `sm_103a`, or `sm_107a`; SM107 `MXF8F6F4` block-scaled MMA needs `sm_107a`;
-  and MXF4 register MMA needs `sm_120a`.
+  and MXF4 register MMA needs `sm_120a` or `sm_121a`.
 - `cargo oxide run` without `--arch` uses the detected GPU, so an RTX 5090 selects
-  `sm_120a` and a Vera Rubin GPU selects `sm_107a`. `cargo oxide build` needs `--arch`.
+  `sm_120a`, a DGX Spark selects `sm_121a` and a Vera Rubin GPU selects `sm_107a`. `cargo oxide build` needs `--arch`.
 - Each example README states its device and shape requirements. The
   [support matrix](support-matrix.md) lists what each target covers.
 

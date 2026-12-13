@@ -1,6 +1,6 @@
 # Support Matrix (preview)
 
-cute-rs is a **preview**. It compiles Rust CuTe kernels ahead of time through the pinned CUTLASS 4.8.1 compiler for four targets, `sm_100a`, `sm_103a`, `sm_107a` and `sm_120a`, and covers a validated subset of what CuTeDSL 4.8 offers on them. This page lists what the subset holds, what it does not, and what cute-rs adds.
+cute-rs is a **preview**. It compiles Rust CuTe kernels ahead of time through the pinned CUTLASS 4.8.1 compiler for five targets, `sm_100a`, `sm_103a`, `sm_107a`, `sm_120a` and `sm_121a`, and covers a validated subset of what CuTeDSL 4.8 offers on them. This page lists what the subset holds, what it does not, and what cute-rs adds.
 
 ```{figure} images/support-matrix.svg
 :align: center
@@ -30,11 +30,12 @@ The four targets the preview compiles for, and the ones it rejects.
 | `sm_107a` | Vera Rubin datacenter, GR100/VR200 class | yes (4.8+) | **yes** |
 | `sm_100`, `sm_100f`, `sm_107`, `sm_110a` | Blackwell/Rubin datacenter, other variants | yes | **rejected** |
 | `sm_120a` | Blackwell GeForce, RTX 50 series | yes | **yes** |
-| `sm_120`, `sm_120f`, `sm_121a` | Blackwell GeForce, other variants | yes | **rejected** |
+| `sm_121a` | GB10, DGX Spark | yes | **yes** |
+| `sm_120`, `sm_120f` | Blackwell GeForce, other variants | yes | **rejected** |
 
 :::
 
-The target check runs before any MLIR is built, and the error names the target. Within the validated set, `tcgen05` operations need `sm_100a`, `sm_103a`, or `sm_107a`; SM107 `MXF8F6F4` block-scaled MMA needs `sm_107a`; and MXF4 register MMA needs `sm_120a`. `cargo oxide run` uses the detected GPU, so an RTX 5090 gets `sm_120a` and a Vera Rubin GPU gets `sm_107a`; `cargo oxide build` needs `--arch`. Every CuTe kernel needs `CUDA_OXIDE_DEVICE_BACKEND=cutlass-mlir`; the native backend has no CuTe lowering.
+The target check runs before any MLIR is built, and the error names the target. Within the validated set, `tcgen05` operations need `sm_100a`, `sm_103a`, or `sm_107a`; SM107 `MXF8F6F4` block-scaled MMA needs `sm_107a`; and MXF4 register MMA needs `sm_120a` or `sm_121a`. `cargo oxide run` uses the detected GPU, so an RTX 5090 gets `sm_120a`, a DGX Spark gets `sm_121a` and a Vera Rubin GPU gets `sm_107a`; `cargo oxide build` needs `--arch`. Every CuTe kernel needs `CUDA_OXIDE_DEVICE_BACKEND=cutlass-mlir`; the native backend has no CuTe lowering.
 
 ## Feature areas
 
